@@ -1,0 +1,38 @@
+:root {
+    --bg-color: #303f61;
+    --text-color: white;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.suhaib {
+    font-size: 10rem;
+}
+
+.btnTrans,
+.buttonCangh {
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+    background: transparent;
+    border-radius: 10px;
+    padding: 8px;
+    transition: 0.3s;
+}
+
+.btnTrans:hover,
+.buttonCangh:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+@media (max-width: 768px) {
+    .suhaib {
+        font-size: 6rem;
+    }
+    .timer-box {
+        width: 90% !important;
+    }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer</title>
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css" />
+    <link rel="stylesheet" href="./CSS/index.css" />
+    <link rel="icon" href="./Images/Clock.webp" />
+  </head>
+
+  <body>
+    <div class="changeColor">
+      <div class="d-flex justify-content-between align-items-center p-3">
+        <h4 class="hover-time rounded-4 p-2">
+          <i class="fa-regular fa-clock"></i> Time
+        </h4>
+
+        <button class="btnTrans btn">White</button>
+      </div>
+
+      <section class="timer-box text-center w-25 mx-auto mt-5">
+        <div id="time" class="time suhaib">00:00</div>
+
+        <div class="d-flex justify-content-between gap-3 my-3">
+          <button onclick="addTime(30)" class="buttonCangh">+0:30</button>
+          <button onclick="addTime(60)" class="buttonCangh">+1:00</button>
+          <button onclick="addTime(300)" class="buttonCangh">+5:00</button>
+        </div>
+
+        <button id="startStop" class="buttonCangh w-100 my-2">Start</button>
+        <button id="resetBtn" class="buttonCangh w-100 my-2">Reset</button>
+      </section>
+    </div>
+
+    <script src="./Javascript/bootstrap.bundle.min.js"></script>
+    <script src="./Javascript/index.js"></script>
+  </body>
+</html>
