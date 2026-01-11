@@ -1,88 +1,101 @@
-const btnTrans = document.querySelector(".btnTrans");
-const startStop = document.getElementById("startStop");
-const resetBtn = document.getElementById("resetBtn");
-const timeEl = document.getElementById("time");
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const startStopBtn = document.getElementById("startStopBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const timeDisplay = document.getElementById("timeDisplay");
+      const addTimeBtns = document.querySelectorAll(".add-time-btn");
 
-const root = document.documentElement;
+      let totalSeconds = 60; 
+      let timerInterval = null;
+      let isRunning = false;
 
-let totalSeconds = 60;
-let timerId = null;
+    
+      themeToggleBtn.addEventListener("click", () => {
+          document.body.classList.toggle("light-theme");
 
-btnTrans.addEventListener("click", () => {
-    const bgColor = getComputedStyle(root)
-        .getPropertyValue("--bg-color")
-        .trim();
+          if (document.body.classList.contains("light-theme")) {
+              themeToggleBtn.textContent = "Dark Mode";
+          } else {
+              themeToggleBtn.textContent = "Light Mode";
+          }
+      });
 
-    if (bgColor === "#303f61") {
-        root.style.setProperty("--bg-color", "white");
-        root.style.setProperty("--text-color", "#303f61");
-        btnTrans.textContent = "Blue";
-    } else {
-        root.style.setProperty("--bg-color", "#303f61");
-        root.style.setProperty("--text-color", "white");
-        btnTrans.textContent = "White";
-    }
-});
 
-function updateDisplay() {
-    const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
-    const seconds = String(totalSeconds % 60).padStart(2, "0");
-    timeEl.textContent = `${minutes}:${seconds}`;
-}
+      function updateDisplay() {
 
-function startTimer() {
-    if (timerId !== null) return;
+          if (totalSeconds < 0) totalSeconds = 0;
 
-    timerId = setInterval(() => {
-        if (totalSeconds <= 0) {
-            stopTimer();
-            startStop.textContent = "Start";
+          const minutes = Math.floor(totalSeconds / 60);
+          const seconds = totalSeconds % 60;
 
-            const shouldReload = confirm("Time's up! Do you want to reload the page?");
-            if (shouldReload) {
-                location.reload();
-            }
+          const formattedMin = String(minutes).padStart(2, "0");
+          const formattedSec = String(seconds).padStart(2, "0");
 
-            return;
-        }
+          timeDisplay.textContent = `${formattedMin}:${formattedSec}`;
 
-        totalSeconds--;
-        updateDisplay();
-    }, 1000);
-}
+          document.title = `${formattedMin}:${formattedSec} - Timer`;
+      }
 
-function stopTimer() {
-    clearInterval(timerId);
-    timerId = null;
-}
+      function startTimer() {
+          if (isRunning) return; 
+          if (totalSeconds === 0) {
+              alert("Please add time first!");
+              return;
+          }
 
-function resetTimer() {
-    stopTimer();
-    totalSeconds = 0;
-    updateDisplay();
-    startStop.textContent = "Start";
+          isRunning = true;
+          startStopBtn.textContent = "Stop";
 
-    const shouldReload = confirm("Do you want to reload the page?");
-    if (shouldReload) {
-        location.reload();
-    }
-}
+          timerInterval = setInterval(() => {
+              if (totalSeconds > 0) {
+                  totalSeconds--;
+                  updateDisplay();
+              } else {
+                  timerFinished();
+              }
+          }, 1000);
+      }
 
-startStop.addEventListener("click", () => {
-    if (timerId === null) {
-        startTimer();
-        startStop.textContent = "Stop";
-    } else {
-        stopTimer();
-        startStop.textContent = "Start";
-    }
-});
+      function stopTimer() {
+          clearInterval(timerInterval);
+          isRunning = false;
+          startStopBtn.textContent = "Start";
+      }
 
-resetBtn.addEventListener("click", resetTimer);
+      function timerFinished() {
+          stopTimer();
 
-function addTime(seconds) {
-    totalSeconds += seconds;
-    updateDisplay();
-}
+          alert("Time's up!");
+      }
 
-updateDisplay();
+      function resetTimer() {
+          stopTimer();
+          totalSeconds = 0;
+          updateDisplay();
+          document.title = "Timer";
+      }
+
+      // 4. Event Listeners
+      startStopBtn.addEventListener("click", () => {
+          if (isRunning) {
+              stopTimer();
+          } else {
+              startTimer();
+          }
+      });
+
+      resetBtn.addEventListener("click", () => {
+
+          if (confirm("Are you sure you want to reset?")) {
+              resetTimer();
+          }
+      });
+
+      addTimeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+              const secondsToAdd = parseInt(btn.getAttribute("data-seconds"));
+              totalSeconds += secondsToAdd;
+              updateDisplay();
+          });
+      });
+
+      updateDisplay();
