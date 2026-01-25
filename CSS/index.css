@@ -1,130 +1,169 @@
-    :root {
-       --bg-color: #303f61;
-       --text-color: #ffffff;
-       --accent-color: rgba(255, 255, 255, 0.1);
-       --btn-hover: #ffffff;
-       --btn-hover-text: #303f61;
-       --transition-speed: 0.3s;
-   }
-   /* Light Theme Variables */
-   
-   body.light-theme {
-       --bg-color: #f0f2f5;
-       --text-color: #303f61;
-       --accent-color: rgba(48, 63, 97, 0.1);
-       --btn-hover: #303f61;
-       --btn-hover-text: #ffffff;
-   }
-   
-   * {
-       box-sizing: border-box;
-       margin: 0;
-       padding: 0;
-       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-   }
-   
-   body {
-       background-color: var(--bg-color);
-       color: var(--text-color);
-       transition: background-color var(--transition-speed), color var(--transition-speed);
-       min-height: 100vh;
-       display: flex;
-       flex-direction: column;
-   }
-   /* Header */
-   
-   header {
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       padding: 20px;
-       width: 100%;
-   }
-   
-   .header-title {
-       font-size: 1.5rem;
-       display: flex;
-       align-items: center;
-       gap: 10px;
-   }
-   /* Buttons */
-   
-   button {
-       cursor: pointer;
-       font-size: 1rem;
-       font-weight: 600;
-       border: 2px solid var(--text-color);
-       background: transparent;
-       color: var(--text-color);
-       border-radius: 8px;
-       padding: 10px 20px;
-       transition: all var(--transition-speed);
-   }
-   
-   button:hover {
-       background-color: var(--btn-hover);
-       color: var(--btn-hover-text);
-       transform: translateY(-2px);
-   }
-   
-   button:active {
-       transform: translateY(0);
-   }
-   /* Main Timer Container */
-   
-   .timer-container {
-       flex: 1;
-       display: flex;
-       flex-direction: column;
-       justify-content: center;
-       align-items: center;
-       width: 100%;
-       max-width: 500px;
-       margin: 0 auto;
-       padding: 20px;
-   }
-   
-   .timer-display {
-       font-size: 8rem;
-       font-weight: bold;
-       line-height: 1;
-       margin-bottom: 2rem;
-       font-variant-numeric: tabular-nums;
-       /* Keeps numbers from jumping width */
-   }
-   
-   .time-controls {
-       display: flex;
-       gap: 10px;
-       margin-bottom: 20px;
-       width: 100%;
-       justify-content: center;
-   }
-   
-   .action-controls {
-       display: flex;
-       flex-direction: column;
-       gap: 10px;
-       width: 100%;
-   }
-   
-   .action-controls button {
-       width: 100%;
-       padding: 15px;
-       text-transform: uppercase;
-       letter-spacing: 1px;
-   }
-   /* Responsive Adjustments */
-   
-   @media (max-width: 768px) {
-       .timer-display {
-           font-size: 5rem;
-       }
-       .timer-container {
-           width: 95%;
-       }
-       .time-controls button {
-           padding: 8px 12px;
-           font-size: 0.9rem;
-       }
-   }
+:root {
+    --bg-color: #303f61;
+    --text-color: #ffffff;
+    --accent-color: rgba(255, 255, 255, 0.1);
+    --btn-hover: #ffffff;
+    --btn-hover-text: #303f61;
+    --transition-speed: 0.3s;
+}
+
+
+/* Light Theme Variables */
+
+body.light-theme {
+    --bg-color: #f0f2f5;
+    --text-color: #303f61;
+    --accent-color: rgba(48, 63, 97, 0.1);
+    --btn-hover: #303f61;
+    --btn-hover-text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.header-title {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* Standard Buttons */
+
+button {
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid var(--text-color);
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: all var(--transition-speed);
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+    color: var(--btn-hover-text);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* Main Timer Container */
+
+.timer-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+/* --- NEW: Utility Controls (Sound/Fullscreen) --- */
+
+.utility-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    /* Space between icons and numbers */
+    width: 100%;
+    justify-content: flex-end;
+    /* Align to right */
+}
+
+.utility-controls button {
+    border: none;
+    /* No border for icons */
+    padding: 8px;
+    font-size: 1.2rem;
+    border-radius: 50%;
+}
+
+.utility-controls button:hover {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    /* Keep text color same on hover */
+}
+
+
+/* ------------------------------------------------ */
+
+.timer-display {
+    font-size: 8rem;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    justify-content: center;
+}
+
+.action-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.action-controls button {
+    width: 100%;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* Responsive Adjustments */
+
+@media (max-width: 768px) {
+    .timer-display {
+        font-size: 5rem;
+    }
+    .timer-container {
+        width: 95%;
+    }
+    .time-controls button {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
