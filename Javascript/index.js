@@ -1,103 +1,149 @@
-      const themeToggleBtn = document.getElementById("themeToggle");
-      const startStopBtn = document.getElementById("startStopBtn");
-      const resetBtn = document.getElementById("resetBtn");
-      const timeDisplay = document.getElementById("timeDisplay");
-      const addTimeBtns = document.querySelectorAll(".add-time-btn");
+const themeToggleBtn = document.getElementById("themeToggle");
+const startStopBtn = document.getElementById("startStopBtn");
+const resetBtn = document.getElementById("resetBtn");
+const timeDisplay = document.getElementById("timeDisplay");
+const addTimeBtns = document.querySelectorAll(".add-time-btn");
 
-      let totalSeconds = 60; 
-      let timerInterval = null;
-      let isRunning = false;
+const soundBtn = document.getElementById("soundBtn");
+const soundIcon = document.getElementById("soundIcon");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const fullscreenIcon = document.getElementById("fullscreenIcon");
 
-    
-      themeToggleBtn.addEventListener("click", () => {
-          document.body.classList.toggle("light-theme");
+const alarmSound = new Audio("https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3");
 
-          if (document.body.classList.contains("light-theme")) {
-              themeToggleBtn.textContent = "Dark Mode";
-          } else {
-              themeToggleBtn.textContent = "Light Mode";
-          }
-      });
+alarmSound.loop = true;
 
+let totalSeconds = 60;
+let timerInterval = null;
+let isRunning = false;
+let isMuted = false;
 
-      function updateDisplay() {
+function stopAlarmSound() {
+    alarmSound.pause();
+    alarmSound.currentTime = 0;
+}
 
-          if (totalSeconds < 0) totalSeconds = 0;
+themeToggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+    if (document.body.classList.contains("light-theme")) {
+        themeToggleBtn.textContent = "Dark Mode";
+    } else {
+        themeToggleBtn.textContent = "Light Mode";
+    }
+});
 
-          const minutes = Math.floor(totalSeconds / 60);
-          const seconds = totalSeconds % 60;
+soundBtn.addEventListener("click", () => {
+    isMuted = !isMuted;
 
-          const formattedMin = String(minutes).padStart(2, "0");
-          const formattedSec = String(seconds).padStart(2, "0");
+    if (isMuted) {
+        soundIcon.classList.remove("fa-volume-high");
+        soundIcon.classList.add("fa-volume-xmark");
+        stopAlarmSound();
+    } else {
+        soundIcon.classList.remove("fa-volume-xmark");
+        soundIcon.classList.add("fa-volume-high");
+    }
+});
 
-          timeDisplay.textContent = `${formattedMin}:${formattedSec}`;
+fullscreenBtn.addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {});
+        fullscreenIcon.classList.remove("fa-expand");
+        fullscreenIcon.classList.add("fa-compress");
+    } else {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+        fullscreenIcon.classList.remove("fa-compress");
+        fullscreenIcon.classList.add("fa-expand");
+    }
+});
 
-          document.title = `${formattedMin}:${formattedSec} - Timer`;
-      }
+function updateDisplay() {
+    if (totalSeconds < 0) totalSeconds = 0;
 
-      function startTimer() {
-          if (isRunning) return; 
-          if (totalSeconds === 0) {
-              alert("Please add time first!");
-              return;
-          }
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
 
-          isRunning = true;
-          startStopBtn.textContent = "Stop";
+    const formattedMin = String(minutes).padStart(2, "0");
+    const formattedSec = String(seconds).padStart(2, "0");
 
-          timerInterval = setInterval(() => {
-              if (totalSeconds > 0) {
-                  totalSeconds--;
-                  updateDisplay();
-              } else {
-                  timerFinished();
-              }
-          }, 1000);
-      }
+    timeDisplay.textContent = `${formattedMin}:${formattedSec}`;
+    document.title = `${formattedMin}:${formattedSec} - Timer`;
+}
 
-      function stopTimer() {
-          clearInterval(timerInterval);
-          isRunning = false;
-          startStopBtn.textContent = "Start";
-      }
+function startTimer() {
+    stopAlarmSound();
 
-      function timerFinished() {
-          stopTimer();
+    if (isRunning) return;
+    if (totalSeconds === 0) {
+        alert("Please add time first!");
+        return;
+    }
 
-          alert("Time's up Mr.Hassan, please get back to the session");
-      }
+    isRunning = true;
+    startStopBtn.textContent = "Stop";
 
-      function resetTimer() {
-          stopTimer();
-          totalSeconds = 0;
-          updateDisplay();
-          document.title = "Timer";
-      }
+    timerInterval = setInterval(() => {
+        if (totalSeconds > 0) {
+            totalSeconds--;
+            updateDisplay();
+        } else {
+            timerFinished();
+        }
+    }, 1000);
+}
 
-      // 4. Event Listeners
-      startStopBtn.addEventListener("click", () => {
-          if (isRunning) {
-              stopTimer();
-          } else {
-              startTimer();
-          }
-      });
+function stopTimer() {
+    clearInterval(timerInterval);
+    isRunning = false;
+    startStopBtn.textContent = "Start";
+}
 
-      resetBtn.addEventListener("click", () => {
+function timerFinished() {
+    stopTimer();
+    if (!isMuted) {
+        alarmSound.play().catch((error) => console.log("Sound blocked:", error));
+    }
+}
 
-          if (confirm("Are you sure you want to reset?")) {
-              resetTimer();
-          }
-      });
+function resetTimer() {
+    stopTimer();
+    stopAlarmSound();
+    totalSeconds = 0;
+    updateDisplay();
+    document.title = "Timer";
+}
 
-      addTimeBtns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-              const secondsToAdd = parseInt(btn.getAttribute("data-seconds"));
-              totalSeconds += secondsToAdd;
-              updateDisplay();
-          });
-      });
+startStopBtn.addEventListener("click", () => {
+    if (isRunning) {
+        stopTimer();
+    } else {
+        if (!isMuted) {
+            alarmSound.play().then(() => {
+                alarmSound.pause();
+            }).catch(() => {});
+        }
+        startTimer();
+    }
+});
 
-      updateDisplay();
+resetBtn.addEventListener("click", () => {
+    stopAlarmSound();
+    if (totalSeconds > 0 && confirm("Are you sure you want to reset?")) {
+        resetTimer();
+    } else {
+        resetTimer();
+    }
+});
 
+addTimeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        stopAlarmSound();
+        const secondsToAdd = parseInt(btn.getAttribute("data-seconds"));
+        totalSeconds += secondsToAdd;
+        updateDisplay();
+    });
+});
 
+updateDisplay();
