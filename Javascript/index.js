@@ -38,7 +38,7 @@
       function startTimer() {
           if (isRunning) return; 
           if (totalSeconds === 0) {
-              alert("Please add time first!");
+              alert("Time's up Mr.Hassan Ali, please get back to the session");
               return;
           }
 
@@ -99,3 +99,4 @@
       });
 
       updateDisplay();
+
