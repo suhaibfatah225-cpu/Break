@@ -38,7 +38,7 @@
       function startTimer() {
           if (isRunning) return; 
           if (totalSeconds === 0) {
-              alert("Time's up Mr.Hassan Ali, please get back to the session");
+              alert("Please add time first!");
               return;
           }
 
@@ -64,7 +64,7 @@
       function timerFinished() {
           stopTimer();
 
-          alert("Time's up!");
+          alert("Time's up Mr.Hassan, please get back to the session");
       }
 
       function resetTimer() {
@@ -99,4 +99,5 @@
       });
 
       updateDisplay();
+
 
