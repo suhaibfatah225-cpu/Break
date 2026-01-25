@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Timer</title>
-
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       rel="stylesheet"
@@ -24,16 +23,23 @@
     </header>
 
     <main class="timer-container">
-      <div id="timeDisplay" class="timer-display">00:00</div>
+      <div class="d-flex justify-content-between w-100">
+        <button id="soundBtn" aria-label="Toggle Sound">
+          <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+        </button>
+        <button id="fullscreenBtn" aria-label="Toggle Fullscreen">
+          <i class="fa-solid fa-expand" id="fullscreenIcon"></i>
+        </button>
+      </div>
 
-      <!-- Quick Add Buttons -->
+      <div id="timeDisplay" class="timer-display">01:00</div>
+
       <div class="time-controls">
         <button class="add-time-btn" data-seconds="30">+30s</button>
         <button class="add-time-btn" data-seconds="60">+1m</button>
         <button class="add-time-btn" data-seconds="300">+5m</button>
       </div>
 
-      <!-- Main Actions -->
       <div class="action-controls">
         <button id="startStopBtn">Start</button>
         <button id="resetBtn">Reset</button>
@@ -44,4 +50,3 @@
     <script src="./Javascript/index.js"></script>
   </body>
 </html>
-
